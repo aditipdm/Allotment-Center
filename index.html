@@ -2,9 +2,30 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ALLOTMENT</title>
 
   <style>
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+
+  nav {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  nav button {
+    flex: 1 1 48%;
+    margin: 0.25rem;
+  }
+
+  .image-block img {
+    width: 100%;
+  }
+}
     body {
       margin: 0;
       font-family: sans-serif;
@@ -20,14 +41,15 @@
   background: green;
   padding: 1rem 2rem;
   color: white;
-  position: relative;
+   display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 header h1 {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  margin: 0;
+  margin: 0 auto;
+  text-align: center;
+  flex: 1;
 }
 
     .header-address {
@@ -104,6 +126,12 @@ text-align: center; /* Centers the text horizontally */
       font-size: 1rem;
       cursor: pointer;
     }
+
+.pdf-container iframe {
+  width: 100%;
+  height: 500px;
+  border: none;
+}
   </style>
 </head>
 
@@ -121,8 +149,7 @@ text-align: center; /* Centers the text horizontally */
 
 <div class="container">
 
-  <!-- SIDEBAR -->
-  <nav>
+   <nav>
     <button onclick="document.getElementById('gallery').scrollIntoView()">GALLERY</button>
     <button onclick="document.getElementById('membership').scrollIntoView()">MEMBERSHIP</button>
     <button onclick="document.getElementById('news').scrollIntoView()">NEWS</button>
@@ -130,34 +157,38 @@ text-align: center; /* Centers the text horizontally */
     <button onclick="document.getElementById('contact').scrollIntoView()">CONTACT</button>
   </nav>
 
-  <!-- MAIN CONTENT -->
   <main>
     <div class="content">
 
       <h2>Welcome to the Allotment</h2>
-      <p style="text-align: justify;">Welcome to the ADP Allotment Center. It is situated on a 2 acre plot, a few minute walk away from the retirement apartment blocks. The center is open to all senior citizens residing within the apartment blocks and allocation is done on a first come first served basis.</p>
+      <p style="text-align: justify;">Welcome to the ADP Allotment Centre – your gateway to enjoy growing your own fruits, flowers, greens and other vegetables in a well-maintained green space! </p>
 
-<p style="text-align: justify;">Planning the layout of the allotments was done keeping in mind requirements that would enable easy access and engagement. This would mean paved pathways with regular maintenance, raised beds for easy engagement, volunteers for nearby gardening clubs to give a bit of a hand when necessary! &#128512;</p>
+<p style="text-align: justify;">This allotment centre is conveniently located on a 2-acre plot, just a few minutes walk from the retirement flats.  All residents of the retirement blocks are invited to apply for a plot.  Plots will be allocated upon application on a first come first served basis.</p>
 
-<p style="text-align: justify;">The center is open all year around though given the vagaries of the weather and in winter months, things may get a bit slow or damp- take your preference! We however believe that a brisk stroll round the center, whatever the weather never did anyone any harm. &#128513; </p>
 
-<p style="text-align: justify;">We are a tight knit community with weekly meetings, either at the center (weather permitting) or within the retirement block. This is a good space to raise your queries, offer compliments or have a simple mingle among like minded people. &#128519;
+<p style="text-align: justify;">This allotment has been carefully planned and inclusively designed keeping the access requirements of senior citizens in mind.  Another design feature was to make sure that is inviting and engaging for people.  The individual plots are clearly marked; pathways are intentionally wide and well-paved to give room for mobility aids and beds are raised.  Realising the importance of socialisation within the community, the allotment has seating spaces all around the allotment where people can rest but also interact and connect with one and other.</p>
+
+<p style="text-align: justify;">There has been an arrangement made with local gardening clubs for their youth members to volunteer at the allotment centre on weekends. </p>
+
+<p style="text-align: justify;">The allotment is open all year around.  There is usually no flooding, but please exercise caution and judgement if you decide to visit during inclement weather.  The allotment centre will only be shut if there is extreme weather warning or snow and this will be announced on our webpage.  </p>
+
+<p style="text-align: justify;">As a community we like to create frequent opportunities to socialise through weekly meetings.  The meeting venue is at the allotment but if the weather forecast is rain or grim, then the meeting will be at the retirement development. These get-togethers are a good time to discuss topics of mutual interest, share ideas, raise queries or simply connect with the community!
 </p>
-<p style="text-align: left;"> <h4> On a serious note:</h4>
+
+<h3 style="text-align: left;"> Key features that we are proud of:</h3>
 <ul>
-<li>All pathways are wheelchair/ mobility aids accessible. </li>
-<li>Layout is flat and well drained. </li>
-<li>There are plans for an accessible toilet in the near future. Currently, the external toilets in the retirement blocks are being co-opted for use. </li>
-<li>Tool sheds for each plot are easy to access and adapted to suit varying requirements, as and when advised by the user. </li>
-<li> Water access points are regularly situated all along the allotment. </li>
+<li>All pathways can be accessed by wheelchair and other mobility aid users. </li>
+<li>Layout is flat and well drained to avoid flooding.</li>
+<li>An accessible toilet is to be built soon.  Currently, the external toilets of the retirement development can be used as they are next to the allotment.   </li>
+<li>Each plot has a marked tool shed that is convenient and easy to access. </li>
+<li> Water points are situated all along the allotment.</li>
 </ul>
-</p>
-<p style="text-align:center;"> <h4> We look forward to welcoming you to our center. If you need to plan a visit to get an overview please do get in touch </h4></p>
+
+<h4 style="text-align:center;"> We look forward to welcoming you to our centre. Please get in touch if you would like a tour and get an overview.  </h4>
 
 
-      <!-- GALLERY -->
-      <div id="gallery" class="section">
-        <h2>Gallery- A few images from our center. There are many more on view in our database which is accessible upon membership</h2>
+        <div id="gallery" class="section">
+        <h2>Gallery: Here are a few pictures of our allotment. Many more are available in our database and can be accessed upon full membership.</h2>
 
         <div class="image-block">
           <img src="1.png" alt="Allotment image 1">
@@ -169,9 +200,8 @@ text-align: center; /* Centers the text horizontally */
           <div class="caption">GIF IMAGE</div>
         </div>
 
-        <div class="image-block">
-         <! --<img src="3.pdf" alt="Allotment image 3">-->
-<iframe src="3.pdf" width="100%" height="500px" style="border: none;"></iframe>
+        <div class="pdf-container">
+  <iframe src="3.pdf"></iframe>
           <div class="caption">PDF IMAGE</div>
         </div>
 
@@ -185,10 +215,10 @@ text-align: center; /* Centers the text horizontally */
         <button class="home-btn" onclick="window.scrollTo(0,0)">HOME</button>
       </div>
 
-      <!-- MEMBERSHIP -->
-      <div id="membership" class="section">
+          <div id="membership" class="section">
         <h2>Membership</h2>
-<p> <h4> Requirement for membership:</h4></p>
+
+<h3> Requirement for membership:</h3>
 <ul>
 <li>Residents of retirement apartment blocks.</li>
 <li>Review and approval of the allotment committee. Guidelines for this will be communicated upon expression of interest.</li>
@@ -198,25 +228,24 @@ text-align: center; /* Centers the text horizontally */
         <button class="home-btn" onclick="window.scrollTo(0,0)">HOME</button>
       </div>
 
-      <!-- NEWS -->
-      <div id="news" class="section">
+            <div id="news" class="section">
         <h2>News</h2>
+
        
-<h4> <a href="ADP- FEB 2026 NEWSLETTER.pdf"> PDF file provides our latest newsletter NEWSLETTER</a>.</h4>
+<h3> <a href="ADP-NEWSLETTER.pdf"> PDF file provides our latest newsletter.</a></h3>
 
         <button class="home-btn" onclick="window.scrollTo(0,0)">HOME</button>
       </div>
 
-      <!-- RECIPES -->
-      <div id="recipes" class="section">
+          <div id="recipes" class="section">
         <h2>Recipes</h2>
-        <h4> <a href="Recipe.pdf"> PDF file provides recipe for Parsnip soup. More recipes will be added in as we develop our website further</a>.</h4>
+
+        <h3> <a href="Recipe.pdf"> PDF file provides recipe for Parsnip soup. More recipes will be added in as we develop our website further.</a></h3>
 
         <button class="home-btn" onclick="window.scrollTo(0,0)">HOME</button>
       </div>
 
-      <!-- CONTACT -->
-      <div id="contact" class="section">
+          <div id="contact" class="section">
         <h2>Contact</h2>
         <p>Email: <a href="mailto:info@allotment.com">info@allotment.com</a></p>
         <button class="home-btn" onclick="window.scrollTo(0,0)">HOME</button>
